@@ -75,25 +75,127 @@ dialog:not([open]){display:none}
 <g id="db" transform="translate(72 334)" fill="#dcf3ff" stroke="#2474ae" stroke-width="3"><path d="M-16 -12V12A16 6 0 0 0 16 12V-12"/><ellipse cy="-12" rx="16" ry="6"/><path d="M-16 0A16 6 0 0 0 16 0"/></g>
 <g id="mail" transform="translate(478 334)" stroke="#d96431" stroke-width="3" fill="#fff2e5"><rect x="-20" y="-14" width="40" height="28" rx="5"/><path d="M-19 -11L0 3L19 -11"/></g>
 </svg></section>
-<section id="work"><div class="label">Portfolio / 01–04</div><h2>Selected projects</h2><div class="cards"><article class="card"><div class="viz" style="--bg:#dcf5e7"><span class="num">01</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#form" x="-72" y="-92"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><use href="#spark" x="-478" y="-92"></use></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#mail" x="-478" y="-334"></use></g></svg></div><div class="body"><h3>Lead qualification</h3><p>I use Gemini to understand a lead’s intent and JavaScript to score it. A reviewer checks the first email before it goes out.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>HubSpot</span></div><div class="links"><details><summary>Explore workflow</summary><p>“We’re comparing options. Can we see a demo?”</p><ol><li><strong>Capture</strong> — A form or webhook starts the workflow. I validate the details and look up the email in HubSpot. An existing contact skips scoring.</li><li><strong>Score</strong> — For this example, Gemini returns “evaluating”. My JavaScript assigns 70 points, which puts the lead in the Warm group.</li><li><strong>Record</strong> — I create a contact, deal and note in HubSpot and log the activity in Google Sheets and Supabase.</li><li><strong>Review</strong> — Gemini drafts a follow-up suggesting a call. The reviewer can approve, edit or reject it. Rejection stops the workflow.</li></ol><p>Seven local cases cover the five intent groups, fallback and unexpected output. Scheduled waits are shortened to one minute for the demo.</p></details><a class="repo" href="https://github.com/Pxrvvvv/ai-lead-qualification">GitHub ↗︎</a></div></div></article>
-<article class="card"><div class="viz" style="--bg:#eee9ff"><span class="num">02</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#db" x="-72" y="-334"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><use href="#spark" x="-478" y="-92"></use></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#mail" x="-478" y="-334"></use></g></svg></div><div class="body"><h3>Customer support with RAG</h3><p>I built a support workflow that looks up relevant documents, drafts a reply and checks the citations.</p><div class="tags"><span>n8n</span><span>Supabase</span><span>Gemini</span></div><div class="links"><details><summary>Explore workflow</summary><p>“My order hasn’t arrived. How long does standard delivery take?”</p><ol><li><strong>Classify</strong> — The form checks the email and order ID. Gemini sorts the message. Only valid support requests move on.</li><li><strong>Retrieve</strong> — Supabase finds up to three relevant passages. I number them so Gemini can refer to each source in its reply.</li><li><strong>Check</strong> — JavaScript checks the citation numbers. For scores of 0.90 and 0.40, it uses 0.40 and recommends human review.</li><li><strong>Route</strong> — The current IF node checks only the first cited score. In this example, 0.90 could send the email automatically. I’d switch that node to the full review decision before using it with customers.</li></ol><p>Six local cases check the JavaScript. They don’t run the IF node. A valid source number alone can’t prove an answer is accurate.</p></details><a class="repo" href="https://github.com/Pxrvvvv/rag-customer-support">GitHub ↗︎</a></div></div></article>
-<article class="card"><div class="viz" style="--bg:#ffecd9"><span class="num">03</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#form" x="-72" y="-92"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><use href="#spark" x="-478" y="-92"></use></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#db" x="-72" y="-334"></use></g></svg></div><div class="body"><h3>Invoice extraction</h3><p>I extract fields from PDF invoices, check the totals and flag possible duplicates for a person to review.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>Google Sheets</span></div><div class="links"><details><summary>Explore workflow</summary><p>An invoice from Demo Shop lists a subtotal of 45,000 and tax of 5,000.</p><ol><li><strong>Read</strong> — A Google Drive upload triggers n8n. It extracts the PDF text and asks Gemini for eight fields, including vendor name, invoice number and total.</li><li><strong>Validate</strong> — The total of 50,000 passes the amount check. Anything above 50,000 needs approval. The code also checks the date, required fields and GSTIN format when supplied.</li><li><strong>Compare</strong> — I compare the vendor and invoice number with existing rows in Google Sheets. A repeat goes to the exceptions sheet for review.</li><li><strong>Review</strong> — A reviewer can approve the flagged invoice in Gmail or mark it rejected. The workflow logs the outcome in Google Sheets.</li></ol><p>Eight local cases cover validation rules. Image-only scans may need OCR. The approval limit uses the raw total without currency conversion.</p></details><a class="repo" href="https://github.com/Pxrvvvv/invoice-extraction">GitHub ↗︎</a></div></div></article>
-<article class="card"><div class="viz" style="--bg:#dfedff"><span class="num">04</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#form" x="-72" y="-92"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><g stroke="#245185" stroke-width="4" fill="none" stroke-linecap="round"><circle r="19"/><path d="M0 -11V0L9 5"/></g></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#mail" x="-478" y="-334"></use></g></svg></div><div class="body"><h3>Recurring task tracking</h3><p>I built a tracker where employees enter proof once. It schedules the next task and alerts managers when work is overdue.</p><div class="tags"><span>n8n</span><span>JavaScript</span><span>Google Sheets</span><span>Gmail</span></div><div class="links"><details><summary>Explore workflow</summary><p>A portal ticket was due at noon. The manager reviewed the delay, but the task was still open.</p><ol><li><strong>Schedule</strong> — I set each task to repeat daily or every 7, 15 or 30 days. The task ID and due date identify each cycle so repeat checks can skip existing rows.</li><li><strong>Alert</strong> — When the deadline passes without a ticket ID, n8n emails the manager and records the alert time in Google Sheets.</li><li><strong>Review</strong> — The manager selects Acknowledged. The task stays overdue until the employee submits proof. A missed review or unresolved delay can trigger an email to leadership.</li><li><strong>Complete</strong> — The employee enters the ticket ID once. The workflow records completion, closes the cycle and calculates the next due date.</li></ol><p>For daily updates without a ticket, the employee enters “Done”. This records their confirmation.</p></details><a class="repo" href="https://github.com/Pxrvvvv/pxrvvvv.github.io/blob/main/projects/recurring-tasks.md">Case study ↗︎</a></div></div></article></div></section>
+<section id="work"><div class="label">Portfolio / 01–04</div><h2>Selected projects</h2><div class="cards"><article class="card" id="recurring-tasks" style="scroll-margin-top:24px"><div class="viz" style="--bg:#dfedff"><span class="num">01</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#form" x="-72" y="-92"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><g stroke="#245185" stroke-width="4" fill="none" stroke-linecap="round"><circle r="19"/><path d="M0 -11V0L9 5"/></g></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#mail" x="-478" y="-334"></use></g></svg></div><div class="body"><h3>Recurring Task &amp; Escalation System</h3><p>Employees enter proof once in Google Sheets. n8n schedules the next task, alerts the manager and escalates unresolved delays to leadership.</p><div class="tags"><span>n8n</span><span>JavaScript</span><span>Google Sheets</span><span>Gmail</span></div><div class="links"><details><summary>Explore workflow</summary><p>A portal ticket was due at noon. The manager reviewed the delay, but the task was still open.</p><ol><li><strong>Schedule</strong> — I set each task to repeat daily or every 7, 15 or 30 days. The task ID and due date identify each cycle so repeat checks can skip existing rows.</li><li><strong>Alert</strong> — When the deadline passes without a ticket ID, n8n emails the manager and records the alert time in Google Sheets.</li><li><strong>Review</strong> — The manager selects Acknowledged. The task stays overdue until the employee submits proof. A missed review or unresolved delay can trigger an email to leadership.</li><li><strong>Complete</strong> — The employee enters the ticket ID once. The workflow records completion, closes the cycle and calculates the next due date.</li></ol><p>For daily updates without a ticket, the employee enters “Done”. This records their confirmation.</p></details><a class="repo" href="https://github.com/Pxrvvvv/pxrvvvv.github.io/blob/main/projects/recurring-tasks.md">Case study ↗︎</a></div></div></article>
+<article class="card"><div class="viz" style="--bg:#dcf5e7"><span class="num">02</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#form" x="-72" y="-92"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><use href="#spark" x="-478" y="-92"></use></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#mail" x="-478" y="-334"></use></g></svg></div><div class="body"><h3>Lead qualification</h3><p>I use Gemini to understand a lead’s intent and JavaScript to score it. A reviewer checks the first email before it goes out.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>HubSpot</span></div><div class="links"><details><summary>Explore workflow</summary><p>“We’re comparing options. Can we see a demo?”</p><ol><li><strong>Capture</strong> — A form or webhook starts the workflow. I validate the details and look up the email in HubSpot. An existing contact skips scoring.</li><li><strong>Score</strong> — For this example, Gemini returns “evaluating”. My JavaScript assigns 70 points, which puts the lead in the Warm group.</li><li><strong>Record</strong> — I create a contact, deal and note in HubSpot and log the activity in Google Sheets and Supabase.</li><li><strong>Review</strong> — Gemini drafts a follow-up suggesting a call. The reviewer can approve, edit or reject it. Rejection stops the workflow.</li></ol><p>Seven local cases cover the five intent groups, fallback and unexpected output. Scheduled waits are shortened to one minute for the demo.</p></details><a class="repo" href="https://github.com/Pxrvvvv/ai-lead-qualification">GitHub ↗︎</a></div></div></article>
+<article class="card"><div class="viz" style="--bg:#eee9ff"><span class="num">03</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#db" x="-72" y="-334"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><use href="#spark" x="-478" y="-92"></use></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#mail" x="-478" y="-334"></use></g></svg></div><div class="body"><h3>Customer support with RAG</h3><p>I built a support workflow that looks up relevant documents, drafts a reply and checks the citations.</p><div class="tags"><span>n8n</span><span>Supabase</span><span>Gemini</span></div><div class="links"><details><summary>Explore workflow</summary><p>“My order hasn’t arrived. How long does standard delivery take?”</p><ol><li><strong>Classify</strong> — The form checks the email and order ID. Gemini sorts the message. Only valid support requests move on.</li><li><strong>Retrieve</strong> — Supabase finds up to three relevant passages. I number them so Gemini can refer to each source in its reply.</li><li><strong>Check</strong> — JavaScript checks the citation numbers. For scores of 0.90 and 0.40, it uses 0.40 and recommends human review.</li><li><strong>Route</strong> — The current IF node checks only the first cited score. In this example, 0.90 could send the email automatically. I’d switch that node to the full review decision before using it with customers.</li></ol><p>Six local cases check the JavaScript. They don’t run the IF node. A valid source number alone can’t prove an answer is accurate.</p></details><a class="repo" href="https://github.com/Pxrvvvv/rag-customer-support">GitHub ↗︎</a></div></div></article>
+<article class="card"><div class="viz" style="--bg:#ffecd9"><span class="num">04</span><svg viewBox="0 0 360 162" aria-hidden="true"><path d="M78 99H114Q129 99 129 84V75Q129 60 144 60H216Q231 60 231 75V84Q231 99 246 99H282" stroke="#345a4e" stroke-width="2" fill="none"></path><g transform="translate(78 99) scale(.69)"><use href="#tile"></use><use href="#form" x="-72" y="-92"></use></g><g transform="translate(180 60) scale(.69)"><use href="#tile"></use><use href="#spark" x="-478" y="-92"></use></g><g transform="translate(282 99) scale(.69)"><use href="#tile"></use><use href="#db" x="-72" y="-334"></use></g></svg></div><div class="body"><h3>Invoice extraction</h3><p>I extract fields from PDF invoices, check the totals and flag possible duplicates for a person to review.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>Google Sheets</span></div><div class="links"><details><summary>Explore workflow</summary><p>An invoice from Demo Shop lists a subtotal of 45,000 and tax of 5,000.</p><ol><li><strong>Read</strong> — A Google Drive upload triggers n8n. It extracts the PDF text and asks Gemini for eight fields, including vendor name, invoice number and total.</li><li><strong>Validate</strong> — The total of 50,000 passes the amount check. Anything above 50,000 needs approval. The code also checks the date, required fields and GSTIN format when supplied.</li><li><strong>Compare</strong> — I compare the vendor and invoice number with existing rows in Google Sheets. A repeat goes to the exceptions sheet for review.</li><li><strong>Review</strong> — A reviewer can approve the flagged invoice in Gmail or mark it rejected. The workflow logs the outcome in Google Sheets.</li></ol><p>Eight local cases cover validation rules. Image-only scans may need OCR. The approval limit uses the raw total without currency conversion.</p></details><a class="repo" href="https://github.com/Pxrvvvv/invoice-extraction">GitHub ↗︎</a></div></div></article></div></section>
 <section id="about"><div><div class="label">About me</div><h2>Based in Ahmedabad.</h2></div><div><p>I’m a third-year Data Science and Analytics student at JG University. I like figuring out which parts of a repetitive task I can automate and where someone should still make the call.</p><p id="contact">I’m looking for an AI automation internship in Ahmedabad or remotely.</p><div class="flex"><a class="btn" href="https://www.linkedin.com/in/parv-khatri-7a0a41374/">Connect on LinkedIn ↗︎</a><a class="plain" href="https://github.com/Pxrvvvv">GitHub ↗︎</a></div></div></section></main>
 <footer>© 2026 Parv Khatri<a href="#top">Back to top ↑</a></footer></div>
 <dialog aria-labelledby="project"><div class="row"><span class="label">Project walkthrough</span><button id="close" aria-label="Close project"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><h2 id="project"></h2><p id="example"></p><div id="steps"></div><p id="story" aria-live="polite"></p><p id="note"></p><div class="actions"><a id="source" class="btn">View on GitHub <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></a></div></dialog>
 <script>
 const work=[
-['Lead qualification','I use Gemini to understand a lead’s intent and JavaScript to score it. A reviewer checks the first email before it goes out.','n8n|Gemini|HubSpot','ai-lead-qualification','#dcf5e7','form spark mail','“We’re comparing options. Can we see a demo?”',
-[['Capture','A form or webhook starts the workflow. I validate the details and look up the email in HubSpot. An existing contact skips scoring.'],['Score','For this example, Gemini returns “evaluating”. My JavaScript assigns 70 points, which puts the lead in the Warm group.'],['Record','I create a contact, deal and note in HubSpot and log the activity in Google Sheets and Supabase.'],['Review','Gemini drafts a follow-up suggesting a call. The reviewer can approve, edit or reject it. Rejection stops the workflow.']],
-'Seven local cases cover the five intent groups, fallback and unexpected output. Scheduled waits are shortened to one minute for the demo.'],
-['Customer support with RAG','I built a support workflow that looks up relevant documents, drafts a reply and checks the citations.','n8n|Supabase|Gemini','rag-customer-support','#eee9ff','db spark mail','“My order hasn’t arrived. How long does standard delivery take?”',
-[['Classify','The form checks the email and order ID. Gemini sorts the message. Only valid support requests move on.'],['Retrieve','Supabase finds up to three relevant passages. I number them so Gemini can refer to each source in its reply.'],['Check','JavaScript checks the citation numbers. For scores of 0.90 and 0.40, it uses 0.40 and recommends human review.'],['Route','The current IF node checks only the first cited score. In this example, 0.90 could send the email automatically. I’d switch that node to the full review decision before using it with customers.']],
-'Six local cases check the JavaScript. They don’t run the IF node. A valid source number alone can’t prove an answer is accurate.'],
-['Invoice extraction','I extract fields from PDF invoices, check the totals and flag possible duplicates for a person to review.','n8n|Gemini|Google Sheets','invoice-extraction','#ffecd9','form spark db','An invoice from Demo Shop lists a subtotal of 45,000 and tax of 5,000.',
-[['Read','A Google Drive upload triggers n8n. It extracts the PDF text and asks Gemini for eight fields, including vendor name, invoice number and total.'],['Validate','The total of 50,000 passes the amount check. Anything above 50,000 needs approval. The code also checks the date, required fields and GSTIN format when supplied.'],['Compare','I compare the vendor and invoice number with existing rows in Google Sheets. A repeat goes to the exceptions sheet for review.'],['Review','A reviewer can approve the flagged invoice in Gmail or mark it rejected. The workflow logs the outcome in Google Sheets.']],
-'Eight local cases cover validation rules. Image-only scans may need OCR. The approval limit uses the raw total without currency conversion.'],
-["Recurring task tracking","I built a tracker where employees enter proof once. It schedules the next task and alerts managers when work is overdue.","n8n|JavaScript|Google Sheets|Gmail","pxrvvvv.github.io/blob/main/projects/recurring-tasks.md","#dfedff","form clock mail","A portal ticket was due at noon. The manager reviewed the delay, but the task was still open.",[["Schedule","I set each task to repeat daily or every 7, 15 or 30 days. The task ID and due date identify each cycle so repeat checks can skip existing rows."],["Alert","When the deadline passes without a ticket ID, n8n emails the manager and records the alert time in Google Sheets."],["Review","The manager selects Acknowledged. The task stays overdue until the employee submits proof. A missed review or unresolved delay can trigger an email to leadership."],["Complete","The employee enters the ticket ID once. The workflow records completion, closes the cycle and calculates the next due date."]],"For daily updates without a ticket, the employee enters “Done”. This records their confirmation."]
+ [
+  "Recurring Task & Escalation System",
+  "I built a tracker where employees enter proof once. It schedules the next task and alerts managers when work is overdue.",
+  "n8n|JavaScript|Google Sheets|Gmail",
+  "pxrvvvv.github.io/blob/main/projects/recurring-tasks.md",
+  "#dfedff",
+  "form clock mail",
+  "A portal ticket was due at noon. The manager reviewed the delay, but the task was still open.",
+  [
+   [
+    "Schedule",
+    "I set each task to repeat daily or every 7, 15 or 30 days. The task ID and due date identify each cycle so repeat checks can skip existing rows."
+   ],
+   [
+    "Alert",
+    "When the deadline passes without a ticket ID, n8n emails the manager and records the alert time in Google Sheets."
+   ],
+   [
+    "Review",
+    "The manager selects Acknowledged. The task stays overdue until the employee submits proof. A missed review or unresolved delay can trigger an email to leadership."
+   ],
+   [
+    "Complete",
+    "The employee enters the ticket ID once. The workflow records completion, closes the cycle and calculates the next due date."
+   ]
+  ],
+  "For daily updates without a ticket, the employee enters “Done”. This records their confirmation."
+ ],
+ [
+  "Lead qualification",
+  "I use Gemini to understand a lead’s intent and JavaScript to score it. A reviewer checks the first email before it goes out.",
+  "n8n|Gemini|HubSpot",
+  "ai-lead-qualification",
+  "#dcf5e7",
+  "form spark mail",
+  "“We’re comparing options. Can we see a demo?”",
+  [
+   [
+    "Capture",
+    "A form or webhook starts the workflow. I validate the details and look up the email in HubSpot. An existing contact skips scoring."
+   ],
+   [
+    "Score",
+    "For this example, Gemini returns “evaluating”. My JavaScript assigns 70 points, which puts the lead in the Warm group."
+   ],
+   [
+    "Record",
+    "I create a contact, deal and note in HubSpot and log the activity in Google Sheets and Supabase."
+   ],
+   [
+    "Review",
+    "Gemini drafts a follow-up suggesting a call. The reviewer can approve, edit or reject it. Rejection stops the workflow."
+   ]
+  ],
+  "Seven local cases cover the five intent groups, fallback and unexpected output. Scheduled waits are shortened to one minute for the demo."
+ ],
+ [
+  "Customer support with RAG",
+  "I built a support workflow that looks up relevant documents, drafts a reply and checks the citations.",
+  "n8n|Supabase|Gemini",
+  "rag-customer-support",
+  "#eee9ff",
+  "db spark mail",
+  "“My order hasn’t arrived. How long does standard delivery take?”",
+  [
+   [
+    "Classify",
+    "The form checks the email and order ID. Gemini sorts the message. Only valid support requests move on."
+   ],
+   [
+    "Retrieve",
+    "Supabase finds up to three relevant passages. I number them so Gemini can refer to each source in its reply."
+   ],
+   [
+    "Check",
+    "JavaScript checks the citation numbers. For scores of 0.90 and 0.40, it uses 0.40 and recommends human review."
+   ],
+   [
+    "Route",
+    "The current IF node checks only the first cited score. In this example, 0.90 could send the email automatically. I’d switch that node to the full review decision before using it with customers."
+   ]
+  ],
+  "Six local cases check the JavaScript. They don’t run the IF node. A valid source number alone can’t prove an answer is accurate."
+ ],
+ [
+  "Invoice extraction",
+  "I extract fields from PDF invoices, check the totals and flag possible duplicates for a person to review.",
+  "n8n|Gemini|Google Sheets",
+  "invoice-extraction",
+  "#ffecd9",
+  "form spark db",
+  "An invoice from Demo Shop lists a subtotal of 45,000 and tax of 5,000.",
+  [
+   [
+    "Read",
+    "A Google Drive upload triggers n8n. It extracts the PDF text and asks Gemini for eight fields, including vendor name, invoice number and total."
+   ],
+   [
+    "Validate",
+    "The total of 50,000 passes the amount check. Anything above 50,000 needs approval. The code also checks the date, required fields and GSTIN format when supplied."
+   ],
+   [
+    "Compare",
+    "I compare the vendor and invoice number with existing rows in Google Sheets. A repeat goes to the exceptions sheet for review."
+   ],
+   [
+    "Review",
+    "A reviewer can approve the flagged invoice in Gmail or mark it rejected. The workflow logs the outcome in Google Sheets."
+   ]
+  ],
+  "Eight local cases cover validation rules. Image-only scans may need OCR. The approval limit uses the raw total without currency conversion."
+ ]
 ]
 const el=s=>document.querySelector(s),dialog=el('dialog')
 const pos={form:'72 92',spark:'478 92',db:'72 334',mail:'478 334'}
